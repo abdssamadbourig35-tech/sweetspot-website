@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-burgundy: #7A1E22;
+  --color-burgundy-deep: #5C1418;
+  --color-burgundy-dark: #430D10;
+  --color-blush: #F2C4C4;
+  --color-blush-hover: #EAB0B0;
+  --color-blush-soft: #F9E3E3;
+  --color-cream: #FFF4F0;
+  --color-cream-muted: #F4E4DE;
+  --color-cocoa: #3D181A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #7A1E22;
+    color: #FFF4F0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Burgundy shimmer placeholder for lazy-loaded images */
+@keyframes burgundyShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.img-placeholder-burgundy {
+  background: linear-gradient(
+    110deg,
+    #5C1418 25%,
+    #7A1E22 45%,
+    #8E2A2E 50%,
+    #7A1E22 55%,
+    #5C1418 75%
+  );
+  background-size: 200% 100%;
+  animation: burgundyShimmer 1.8s ease-in-out infinite;
+}
+
+/* Blush pink ambient ripple behind the hero dessert frame */
+@keyframes heroRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.84);
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.24);
+    opacity: 0;
+  }
+}
+
+.hero-ripple-ring {
+  animation: heroRipple 4.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hero-ripple-ring-delayed {
+  animation: heroRipple 4.4s cubic-bezier(0.16, 1, 0.3, 1) 2.2s infinite;
+}
+
+/* Click ripple effect on the hero Order now button */
+@keyframes btnRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-btn-ripple {
+  animation: btnRipple 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll-entry reveal using compositor-only properties */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle custom scrollbar for horizontal category tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-ripple-ring,
+  .hero-ripple-ring-delayed,
+  .img-placeholder-burgundy,
+  .animate-btn-ripple {
+    animation: none;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

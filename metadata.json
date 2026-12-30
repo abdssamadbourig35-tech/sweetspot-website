@@ -1,0 +1,6 @@
+{
+  "name": "SweetSpot — Casablanca Desserts & Coffee",
+  "description": "Your daily SweetSpot. Artisanal San Sébastien cheesecake, signature sundaes, cookies, matcha, and specialty coffee in Casablanca (Boulevard Tantan & Marina Mall).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
